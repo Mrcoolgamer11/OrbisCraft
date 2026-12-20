@@ -1,0 +1,17 @@
+# Füge diesen Block in dein bestehendes Caddyfile ein (Caddy läuft im selben Docker-Netzwerk `reverse-proxy`):
+
+orbiscraft.deine-domain.de {
+    encode zstd gzip
+
+    # Reverse Proxy inkl. automatischem WebSocket-Upgrade (/ws)
+    reverse_proxy orbiscraft:3000 {
+        header_up X-Real-IP {remote_host}
+        header_up X-Forwarded-Proto {scheme}
+    }
+
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "strict-origin-when-cross-origin"
+    }
+}
