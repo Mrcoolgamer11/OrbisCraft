@@ -1,8 +1,8 @@
 services:
   orbiscraft:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    # Vorgebautes Image aus der Forgejo Container Registry (in .env per ORBISCRAFT_IMAGE anpassen)
+    image: ${ORBISCRAFT_IMAGE:-git.nebendahl.eu/dein-benutzername/orbiscraft:latest}
+    pull_policy: always
     container_name: orbiscraft
     restart: unless-stopped
     env_file:

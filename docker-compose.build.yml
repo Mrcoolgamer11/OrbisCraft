@@ -1,0 +1,28 @@
+services:
+  orbiscraft:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: orbiscraft
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - HOST=0.0.0.0
+      - DATA_DIR=/app/data
+    # Keine exposed Ports auf dem Host – erreichbar ausschließlich über Caddy im reverse-proxy Netzwerk
+    expose:
+      - "3000"
+    volumes:
+      - orbiscraft_data:/app/data
+    networks:
+      - reverse-proxy
+
+volumes:
+  orbiscraft_data:
+
+networks:
+  reverse-proxy:
+    external: true
